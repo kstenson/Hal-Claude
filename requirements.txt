@@ -1,0 +1,10 @@
+anthropic>=0.40.0
+elevenlabs>=1.0.0
+openai-whisper>=20231117
+sounddevice>=0.4.6
+numpy>=1.24.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+webrtcvad>=2.0.10
+soundfile>=0.12.1
+scipy>=1.11.0

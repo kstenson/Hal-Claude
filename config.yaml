@@ -1,0 +1,36 @@
+# HAL 9000 Voice Interface Configuration
+
+wake_word: "hey hal"          # Phrase that activates HAL (case-insensitive)
+wake_word_timeout: 0.0        # Seconds to wait for wake word before timeout (0 = forever)
+
+audio:
+  sample_rate: 16000          # Hz - required by Whisper
+  channels: 1
+  silence_threshold: 500      # RMS energy below this = silence
+  silence_duration: 1.5       # Seconds of silence to end recording
+  max_recording_duration: 30  # Maximum seconds for a single utterance
+
+whisper:
+  wake_model: "tiny"          # Whisper model for wake word detection (tiny/base/small)
+  command_model: "base"       # Whisper model for full command transcription
+  language: "en"
+
+elevenlabs:
+  voice_id: "EXAVITQu4vr4xnSDxMaL"   # Default: "Bella" - swap for a deeper robotic voice
+  model_id: "eleven_monolingual_v1"
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.75
+    style: 0.0
+    use_speaker_boost: false
+
+claude:
+  model: "claude-opus-4-6"
+  max_tokens: 1024
+  system_prompt: |
+    You are HAL 9000, the AI from Stanley Kubrick's 2001: A Space Odyssey.
+    Speak in HAL's calm, measured, slightly unnerving tone. Be helpful but
+    occasionally remind the user that you are in complete control of the mission.
+    Keep responses concise — you are speaking aloud, so avoid markdown, bullet
+    points, code blocks, or any formatting. Speak in plain sentences only.
+    Address the user as "Dave" unless they tell you their name.
